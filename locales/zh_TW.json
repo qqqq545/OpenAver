@@ -429,6 +429,9 @@
       "instruction": "請到 <strong>設定 → 整理與命名 → 版本標記</strong>，新增關鍵字並確認檔案命名格式包含 <code class=\"badge badge-sm\">{suffix}</code> 變數。",
       "acknowledge": "了解",
       "go_settings": "前往設定"
+    },
+    "leave_warning": {
+      "organizing": "整理還在進行，離開會停在這裡。"
     }
   },
   "settings": {
@@ -1155,6 +1158,7 @@
       "no_output_count": "{count} 個未設輸出夾",
       "done_with_warnings": "完成 {count} 部，但 {parts}，詳細見日誌",
       "generate_success": "片庫已更新：{count} 部",
+      "skipped_formats": "略過 {count} 個檔（{exts}），可到設定頁加入",
       "long_paths_warning": "本次掃描發現 {count} 個路徑超過 260 字元，可能無法讀取，詳細清單見 debug.log",
       "no_jellyfin_update_needed": "沒有需要補齊的影片",
       "jellyfin_update_done": "補齊完成！",
@@ -2309,7 +2313,7 @@
       "h6_badge": "版本標記保留",
       "add_folder": "<strong>拖入資料夾</strong>：只讀這一層的影片，不往子資料夾找；整座片庫請到「片庫管理」頁的「掃描資料夾」加入",
       "add_filter": "<strong>自動過濾</strong>：排除非影片檔與小於設定大小的檔案",
-      "add_batch": "<strong>批次搜尋</strong>：一次搜完全部，並發 2 個請求",
+      "add_batch": "<strong>批次搜尋</strong>：按一次，搜完清單裡還沒搜的片",
       "add_progress": "<strong>進度顯示</strong>：即時顯示搜尋進度（如：處理 15/100）",
       "fav_settings": "在<strong>設定頁</strong>設定常用資料夾路徑，可從片庫管理已追蹤資料夾下拉選擇，inline 即時顯示連動狀態（✓ 已連動片庫管理 / ⚠ 不在追蹤範圍）",
       "fav_load": "點擊「待整理」按鈕一鍵載入",

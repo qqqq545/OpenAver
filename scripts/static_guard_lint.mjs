@@ -143,7 +143,7 @@ const RULES = [
   { file: 'web/templates/search.html', kind: 'required-string', pattern: 'manual: true',
     note: '[lint-guard:215b-T3-template] 手動選檔沒帶標記，使用者按了也用不到登入來源' },
   ...[
-    ['web/static/js/pages/search/state/file-list.js', /async _searchFileBackground\(file\) \{/, 'background'],
+    ['web/static/js/pages/search/state/file-list.js', /async _searchFileBackground\(file(, \w+)?\) \{/, 'background'],
     ['web/static/js/pages/search/state/file-list.js', /async setFileList\(paths\) \{/, 'set-list'],
     ['web/static/js/pages/search/state/file-list.js', /removeFile\(index\) \{/, 'remove'],
     ['web/static/js/pages/search/state/search-flow.js', /async fallbackSearch\(query, savedRequestId\) \{/, 'fallback'],
@@ -717,6 +717,7 @@ const RULES = [
     pattern: /^ {8}(?![\w$]*(?:advEdit|AdvEdit)[\w$]*\s*(?::|\())[A-Za-z_$][\w$]*\s*(?::|\()/m,
     note: '[lint-guard:200b-T10-slice-shape] 使用者開啟編輯窗時分片不得覆蓋其他狀態。' },
   { file: 'web/static/js/pages/showcase/main.js', kind: 'required-string', pattern: /(?<![\w.])stateAdvEditData\.call\(this\)/, note: '[lint-guard:200c-T6a-main] 資料段分片須接入。' },
+  { file: 'web/static/js/pages/showcase/main.js', kind: 'required-string', pattern: /(?<![\w.])statePlace\.call\(this\)/, note: '[lint-guard:227d-T1a-main] 使用者切頁回片庫要停在原位，位置分片須接入。' },
   { file: 'web/static/js/pages/showcase/state-adv-edit-data.js', kind: 'required-string', stripLineComments: true, scope: { anchor: /async confirmAdvEditData\(\) \{/, braceBalanced: true }, pattern: ['refreshVideoData', '_advEditBusy'], note: '[lint-guard:200c-T6a-confirm] 儲存須刷新並互斥。' },
   { file: 'web/static/js/pages/showcase/state-adv-edit-data.js', kind: 'forbidden-string', stripLineComments: true,
     pattern: /(?<![\w.])init\s*\(/, note: '[lint-guard:200c-T6a-slice-shape] 使用者進入頁面時分片不得覆蓋初始化。' },
