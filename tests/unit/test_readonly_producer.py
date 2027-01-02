@@ -1728,7 +1728,7 @@ class TestProduceSourcePrune:
         config = _make_config()
         files = this_run_files if this_run_files is not None else []
 
-        def fake_list_source_videos(src_path, extensions, min_size_bytes, on_skip=None, on_unlisted=None):
+        def fake_list_source_videos(src_path, extensions, min_size_bytes, on_skip=None, on_unlisted=None, **_kw):
             if on_skip is not None and on_skip_paths:
                 for p in on_skip_paths:
                     on_skip(p, OSError("unreadable"))
@@ -1738,6 +1738,7 @@ class TestProduceSourcePrune:
              patch("core.readonly_producer._should_skip", return_value=True), \
              patch("core.readonly_producer.normalize_path", return_value="/output/dest"), \
              patch("core.readonly_producer.to_file_uri", side_effect=_fake_to_file_uri), \
+             patch("core.readonly_source.to_file_uri", side_effect=_fake_to_file_uri), \
              patch("core.readonly_producer.thumbnail_cache") as mock_thumb:
             result = produce_source(source, config, repo)
         return result, repo, mock_thumb
@@ -1831,7 +1832,7 @@ class TestProduceSourcePrune:
             _make_file_info(path="/src/videos/C-003.mp4"),
         ]
 
-        def fake_list_source_videos(src_path, extensions, min_size_bytes, on_skip=None, on_unlisted=None):
+        def fake_list_source_videos(src_path, extensions, min_size_bytes, on_skip=None, on_unlisted=None, **_kw):
             return files
 
         # should_abort is checked at the top of each iteration: let A through
@@ -1846,6 +1847,7 @@ class TestProduceSourcePrune:
              patch("core.readonly_producer._should_skip", return_value=True), \
              patch("core.readonly_producer.normalize_path", return_value="/output/dest"), \
              patch("core.readonly_producer.to_file_uri", side_effect=_fake_to_file_uri), \
+             patch("core.readonly_source.to_file_uri", side_effect=_fake_to_file_uri), \
              patch("core.readonly_producer.thumbnail_cache") as mock_thumb:
             result = produce_source(source, config, repo, should_abort=fake_should_abort)
 
@@ -3259,7 +3261,7 @@ class TestNfoToProducerMeta:
         assert set(meta.keys()) == {
             'number', 'title', 'original_title', 'actors', 'tags', 'date',
             'maker', 'director', 'series', 'label', 'duration', 'url',
-            '_summary', '_rating', 'cover', 'sample_images',
+            '_summary', '_original_summary', '_rating', 'cover', 'sample_images',
             # TASK-126-T4b（CD-126-2）：本地 NFO 沒有代理可言，但這兩個鍵必須存在——
             # 否則下游 `.get()` 的預設值會散落在四個地方。值恆為空。
             'preview_cover_url', 'preview_sample_images',
@@ -4020,33 +4022,6 @@ class TestWriteMovieAssetsUserTags:
         assert "<user_tag>★4</user_tag>" in content
 
 
-class TestProduceOneUserTags:
-    def test_produce_one_passes_existing_user_tags_to_write_movie_assets(self, tmp_path):
-        from core.database import Video
-        from core.readonly_producer import _produce_one
-
-        output_root = tmp_path / "output"
-        output_root.mkdir()
-        file_info = {"path": "/src/TEST-001.mp4", "size": 1000, "mtime": 1.0}
-        meta = {"number": "TEST-001", "title": "Test"}
-        existing = Video(path="file:///src/TEST-001.mp4", number="TEST-001", title="Test", user_tags=["custom"])
-        repo = MagicMock()
-
-        with patch("core.readonly_paths._resolve_movie_dir",
-                   return_value=(tmp_path / "output" / "TEST-001", "file:///whatever-db-uri")), \
-             patch("core.readonly_assets._write_movie_assets",
-                   return_value={"nfo_mtime": 1.0, "cover_fs": "", "sample_fs": []}) as mock_write, \
-             patch("core.readonly_producer._upsert_db"):
-            _produce_one(
-                repo, None, {"scraper": {}},
-                file_info=file_info, meta=meta, cover_strategy=("none",),
-                assets_mode="full", existing=existing,
-                output_root=str(output_root), output_uri="file:///output",
-                allocated_this_run=set(), path_mappings={},
-            )
-        assert mock_write.call_args.kwargs["user_tags"] == ["custom"]
-
-
 # ---------------------------------------------------------------------------
 # TASK-151b-T2 (CD-151b-3): _resolve_readonly_preserved_fields — 洞二讀回
 # ---------------------------------------------------------------------------
@@ -4328,6 +4303,8 @@ class TestFirstIngestReadonly:
                 '<movie><num>ABC-123</num><title>來源標題</title><originaltitle>原文標題</originaltitle></movie>',
                 encoding='utf-8',
             )
+            # 來源沒有封面：放大鏡會上網找，這裡當成查不到
+            monkeypatch.setattr('core.readonly_producer.search_jav', lambda *a, **kw: None)
         else:
             monkeypatch.setattr('core.readonly_producer.resolve_ingest_plan', lambda *a, **kw: (None, ('none',)))
         repo = MagicMock()

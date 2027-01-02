@@ -414,7 +414,15 @@
       "fields_defaulted": "⚠️ {fields} 資訊未取得，已使用預設值",
       "from_source": "來自 {name}",
       "wishlist_already_owned": "這部片已經在你的片庫裡",
-      "wishlist_added_offscreen": "已加入書籤"
+      "wishlist_added_offscreen": "已加入書籤",
+      "organize_reused": "資料夾裡已經有這部片的資料，沿用原本的",
+      "organize_reused_suffix": "，沿用 {count}",
+      "organize_nfo_failed": "影片搬好了，但資料檔沒寫成，可以到瀏覽頁再補",
+      "organize_nfo_failed_suffix": "，資料檔沒寫成 {count}",
+      "organize_tags_not_saved": "影片搬好了，但標籤沒寫進資料檔，更新片庫後會不見",
+      "organize_tags_not_saved_suffix": "，{count} 部的標籤沒寫進資料檔、更新片庫後會不見",
+      "organize_no_cover": "整理好了，但沒抓到封面",
+      "organize_no_cover_suffix": "，沒封面 {count}"
     },
     "image": {
       "too_large": "圖片太大（上限 8MB）",
@@ -610,7 +618,8 @@
       "save_failed": "儲存失敗: {error}",
       "reset_done": "已恢復預設設定",
       "reset_failed": "重置失敗: {error}",
-      "number_required": "「{field}」要填數字"
+      "number_required": "「{field}」要填數字",
+      "strm_rule_half": "播放端路徑替換少填一邊，什麼都沒存"
     },
     "header": {
       "font_size_prefix": "字體大小",
@@ -1197,7 +1206,11 @@
       "no_jellyfin_update_needed": "沒有需要補齊的影片",
       "jellyfin_update_done": "補齊完成！",
       "path_copied": "已複製: {path}",
-      "browse_dir_fallback": "瀏覽器無法直接讀取拖放檔案的路徑，已為您開啟資料夾選擇器"
+      "browse_dir_fallback": "瀏覽器無法直接讀取拖放檔案的路徑，已為您開啟資料夾選擇器",
+      "folders_unreachable": "{names} 連不上，或裡面是空的，這次沒更新到",
+      "bad_names": "{count} 個檔名是亂碼、跳過了（在 {folders}），改名後再更新",
+      "jellyfin_partial": "{count} 部的圖沒補成，詳細見日誌",
+      "jellyfin_name_too_long": "{count} 部檔名太長，圖存不進去"
     },
     "copy_fail_modal": {
       "title": "複製失敗",
@@ -2086,9 +2099,9 @@
       "failed": "補資料失敗，請稍後再試"
     },
     "video": {
-      "delete": "從收藏移除",
+      "delete": "從片庫移除",
       "delete_modal": {
-        "title": "從收藏移除這部影片",
+        "title": "從片庫移除這部影片",
         "body": "只會從資料庫移除「{number}」這筆紀錄。影片檔會保留在磁碟，不會被刪除；若該檔仍在掃描目錄內，下次掃描會重新被加回。",
         "body_version": "只會移除「{number}」的 {version} 這個版本的紀錄，其他版本會留著。影片檔會保留在磁碟，不會被刪除；若該檔仍在掃描目錄內，下次掃描會重新被加回。",
         "body_multipart": "這是分集片（{tokens}），確認後會一併移除全部 {n} 段的紀錄——影片檔一樣都留在磁碟上。",
@@ -2096,7 +2109,7 @@
         "cancel": "取消",
         "confirm": "確認移除"
       },
-      "delete_success": "已從收藏移除",
+      "delete_success": "已從片庫移除",
       "delete_failed": "移除失敗，請稍後再試",
       "play_failed": "播放失敗",
       "player_unavailable": "這部片現在放不出來——可能是檔案位置拿不到，或者這個格式瀏覽器不支援",
@@ -2251,7 +2264,7 @@
     },
     "samples": {
       "fetch_btn": "下載劇照",
-      "fetching": "抓取中...",
+      "fetching": "下載中...",
       "success": "劇照下載完成",
       "fetch_failed": "下載劇照失敗，請稍後再試",
       "multi_video_error": "這個資料夾裡還有別部片，或認不出番號的檔。請把這部片搬到自己的資料夾、更新片庫後再試"
@@ -2374,7 +2387,7 @@
       "method_maker": "<strong>新片查詢</strong>：搜尋頁空白時會出現一排按鈕，直接看新片；<strong>常收女優</strong>：取女優頁「最近常收」排前 10 名的女優，一次列出她們近 90 天內上市和還沒上市（預購）的片，不用按「載入更多」；5 位女優以上的合輯不列，單人精選集照常列出。只查 DMM，部分地區需要日本 IP；DMM 沒回傳結果時，畫面會帶你去設定頁調整 Proxy；<strong>片商</strong>：列出最近 12 個月最常收的片商，點一下看該片商的最新作品（含片商自己出的總集編）；也可以直接在搜尋框打片商名稱。由設定頁排最前面、查得到該片商的來源回答，被擋或關閉時改問下一個（按「載入更多」時不換來源）",
       "drag_auto": "將影片檔案拖入視窗，自動提取番號並搜尋",
       "drag_batch": "支援多檔案批次處理",
-      "drag_generate": "整理歸檔：點「整理此片」會依命名規則改名、搬進歸檔資料夾，並下載封面 + 寫 NFO（想讓 OpenAver 建一個乾淨命名媒體庫用這條）",
+      "drag_generate": "整理歸檔：點「整理」會依命名規則改名、搬進歸檔資料夾，並下載封面 + 寫 NFO（想讓 OpenAver 建一個乾淨命名媒體庫用這條）",
       "grid_switch": "搜尋後可切換為封面牆顯示，點擊封面開啟 Lightbox",
       "grid_lightbox": "<strong>Lightbox</strong>：全螢幕檢視封面，<kbd class=\"kbd kbd-sm\">←</kbd> <kbd class=\"kbd kbd-sm\">→</kbd> 鍵導航，<kbd class=\"kbd kbd-sm\">Esc</kbd> 關閉",
       "grid_detail": "Lightbox 顯示導演、片長、系列、Label 等詳細資訊（有資料時才會出現）",
@@ -2709,7 +2722,7 @@
       "busy_enrich": "OpenAver 正在補完影片資料，做完再按「更新」。",
       "busy_scan": "OpenAver 正在更新片庫，做完再按「更新」。",
       "busy_images": "OpenAver 正在補齊圖片，做完再按「更新」。",
-      "busy_switch": "OpenAver 正在切換媒體伺服器模式，做完再按「更新」。",
+      "busy_switch": "OpenAver 正在切換外部媒體管理器模式，做完再按「更新」。",
       "busy_translate": "OpenAver 正在翻譯，做完再按「更新」。",
       "busy_other": "OpenAver 正在忙，做完再按「更新」。"
     }

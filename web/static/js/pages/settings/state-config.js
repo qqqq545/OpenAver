@@ -1051,6 +1051,15 @@ export function stateConfig() {
         // 168c-T4：伺服器 + 這台電腦各存各的；互不阻擋。
         async saveConfig() {
             if (this.configReadState === 'reading' || this.configReadState === 'failed') return;
+            // 播放端路徑替換只填一邊：整頁都不存（含這台電腦），指到缺的那格
+            const half = this.strmMappingVisible()
+                ? this.form.strmRules.findIndex(r => !r.local.trim() !== !(r.remote || '').trim()) : -1;
+            if (half >= 0) {
+                const side = this.form.strmRules[half].local.trim() ? 'Remote' : 'Local';
+                this.showToast(window.t('settings.toast.strm_rule_half'), 'error');
+                this.$dispatch('settings:reveal-field', { id: `strmRule${half}${side}` });
+                return;
+            }
             const localChanged = this.localMachineState === 'ready'
                 && localDiff(this.form, this._localSaved).length > 0;
             const patch = localChanged ? buildLocalPatch(this.form) : null;
@@ -1186,27 +1195,38 @@ export function stateConfig() {
 
                 config.thumbnail_cache_enabled = this.form.thumbnailCacheEnabled;
 
+                // 金鑰只由 secretsApplyToConfig 決定是否送出。
+                const { api_key: _geminiKey, ...geminiRest } = config.translate?.gemini || {};
+                const { api_key: _openaiKey, ...openaiRest } = config.translate?.openai || {};
+                const { api_key: _claudeKey, ...claudeRest } = config.translate?.claude || {};
+                const { api_key: _officialKey, ...officialRest } = config.translate?.openai_official || {};
+
                 // 更新 translate
                 config.translate = {
                     ...config.translate,
                     enabled: this.form.translateEnabled,
                     provider: this.form.translateProvider,
                     ollama: {
+                        ...config.translate?.ollama,
                         url: this.form.ollamaUrl,
                         model: this.form.ollamaModel
                     },
                     gemini: {
+                        ...geminiRest,
                         model: this.form.geminiModel || 'gemini-flash-lite-latest'
                     },
                     openai: {
+                        ...openaiRest,
                         base_url: this.form.openaiBaseUrl.trim(),
                         model: this.form.openaiModel.trim() || 'gpt-4o-mini',
                         use_custom_model: this.openaiUseCustomModel
                     },
                     claude: {
+                        ...claudeRest,
                         model: this.form.claudeModel || 'claude-haiku-5-5'
                     },
                     openai_official: {
+                        ...officialRest,
                         model: this.form.openaiOfficialModel
                     },
                     openai_custom: this.openaiGroupsPayload(),
@@ -1249,6 +1269,7 @@ export function stateConfig() {
                     show_table_list: this.form.showTableList,
                     hide_unreachable_sources: this.form.hideUnreachableSources,
                     cover_badges: {
+                        ...config.gallery?.cover_badges,
                         enabled: this.form.coverBadgesEnabled,
                         items: this.form.coverBadgeItems
                     }
